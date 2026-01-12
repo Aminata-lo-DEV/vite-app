@@ -1,0 +1,343 @@
+@import url("https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;600;700;800&display=swap");
+
+/* ================= RESET ================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Nunito Sans", sans-serif;
+}
+
+body {
+  background-color: #fafafa;
+  color: hsl(200, 15%, 8%);
+}
+
+body.dark {
+  background-color: hsl(207, 26%, 17%);
+  color: hsl(0, 0%, 100%);
+}
+
+/* ================= HEADER ================= */
+header {
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 5%;
+  background-color: hsl(0, 0%, 100%);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.06);
+}
+
+body.dark header {
+  background-color: hsl(209, 23%, 22%);
+}
+
+header h1 {
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+
+header button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: inherit;
+}
+
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+/* ================= CONTROLS ================= */
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 2rem 5%;
+}
+
+@media (min-width: 768px) {
+  .controls {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+/* ================= SEARCH ================= */
+input[type="text"] {
+  width: 100%;
+  max-width: 420px;
+  padding: 1rem 1.5rem;
+  border: none;
+  border-radius: 5px;
+  font-size: 0.9rem;
+  box-shadow: 0 2px 9px rgba(0,0,0,0.05);
+}
+
+body.dark input[type="text"] {
+  background-color: hsl(209, 23%, 22%);
+  color: white;
+}
+
+/* ================= FILTER ================= */
+select {
+  width: 200px;
+  padding: 1rem 1.5rem;
+  border: none;
+  border-radius: 5px;
+  font-size: 0.9rem;
+  box-shadow: 0 2px 9px rgba(0,0,0,0.05);
+  background-color: white;
+  cursor: pointer;
+}
+
+body.dark select {
+  background-color: hsl(209, 23%, 22%);
+  color: white;
+}
+
+/* ================= GRID ================= */
+.countries-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 3rem;
+  padding: 2rem 5%;
+}
+
+/* ================= CARD ================= */
+.country-card {
+  display: block;
+  background-color: white;
+  border-radius: 5px;
+  overflow: hidden;
+  box-shadow: 0 2px 9px rgba(0,0,0,0.05);
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.2s ease;
+}
+
+.country-card:hover {
+  transform: translateY(-6px);
+}
+
+body.dark .country-card {
+  background-color: hsl(209, 23%, 22%);
+}
+
+.country-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.card-body {
+  padding: 1.5rem;
+}
+
+.card-body h2 {
+  font-size: 1.1rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+}
+
+.card-body p {
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+
+/* ================= DETAIL PAGE ================= */
+.country-detail {
+  padding: 2rem 5%;
+}
+
+.country-detail button {
+  padding: 0.6rem 2.2rem;
+  border: none;
+  border-radius: 5px;
+  background-color: white;
+  box-shadow: 0 2px 9px rgba(0,0,0,0.05);
+  cursor: pointer;
+  font-weight: 600;
+  margin-bottom: 3rem;
+}
+
+body.dark .country-detail button {
+  background-color: hsl(209, 23%, 22%);
+  color: white;
+}
+
+.detail-content {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.detail-content img {
+  width: 100%;
+  max-width: 560px;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.country-detail h2 {
+  font-size: 2rem;
+  font-weight: 800;
+}
+
+.info-columns {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.info-columns p {
+  font-size: 0.95rem;
+}
+
+/* ✅ ALIGNEMENT CORRECT DU DRAPEAU */
+@media (min-width: 768px) {
+  .detail-content {
+    flex-direction: row;
+    align-items: flex-start; /* IMPORTANT */
+    gap: 5rem;
+  }
+
+  .info-columns {
+    flex-direction: row;
+    gap: 5rem;
+  }
+
+  .info-columns > div {
+    flex: 1;
+  }
+}
+
+/* ================= BORDERS ================= */
+.border-countries {
+  margin-top: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.borders-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.borders-list button {
+  min-width: 90px;
+  padding: 0.3rem 1rem;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  box-shadow: 0 2px 9px rgba(0,0,0,0.05);
+}
+
+body.dark .borders-list button {
+  background-color: hsl(209, 23%, 22%);
+  color: white;
+}
+
+/* ================= MAP ================= */
+.map-container {
+  margin-top: 2rem;
+  width: 100%;
+  height: 300px;
+}
+
+.map-container iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  border-radius: 8px;
+}
+
+/* ================= FOOTER ================= */
+.footer {
+  margin-top: 4rem;
+  padding: 1.5rem;
+  text-align: center;
+  background-color: white;
+  box-shadow: 0 -2px 9px rgba(0,0,0,0.05);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+body.dark .footer {
+  background-color: hsl(209, 23%, 22%);
+  color: white;
+}
+
+.search-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+}
+
+.search-wrapper input[type="text"] {
+  width: 100%;
+  padding: 1rem 1.5rem 1rem 3rem; /* padding-left pour l'icône */
+  border: none;
+  border-radius: 5px;
+  font-size: 0.9rem;
+  box-shadow: 0 2px 9px rgba(0,0,0,0.05);
+}
+
+body.dark .search-wrapper input[type="text"] {
+  background-color: hsl(209, 23%, 22%);
+  color: white;
+}
+
+.search-wrapper .search-icon {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: hsl(0, 0%, 70%);
+}
+
+body.dark .search-wrapper .search-icon {
+  color: hsl(0, 0%, 90%);
+}
+
+.search-wrapper .search-icon svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 2;
+}
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: inherit;
+  background: none;
+  border: none;
+}
+
+.theme-toggle .icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: inherit;
+}
+
